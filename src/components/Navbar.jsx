@@ -70,6 +70,13 @@ const {user,signOutUser}=use(AuthContext)
               : "text-gray-900 hover:text-primary"
           }>Practice Exam</NavLink></li>
         )}
+        {role === 'student' && (
+          <li><NavLink to='/doubt-solver' className={({ isActive }) =>
+            isActive
+              ? "text-blue-700 font-bold underline" // Active styles
+              : "text-gray-900 hover:text-primary"
+          }>Doubt Solver</NavLink></li>
+        )}
         <li><NavLink to='/blogs' className={({ isActive }) =>
           isActive
             ? "text-blue-700 font-bold underline" // Active styles
@@ -137,6 +144,13 @@ const {user,signOutUser}=use(AuthContext)
               ? "text-blue-700 font-bold underline" // Active styles
               : "text-gray-900 hover:text-primary"
           }>Practice Exam</NavLink></li>
+        )}
+        {role === 'student' && (
+          <li><NavLink to='/doubt-solver' className={({ isActive }) =>
+            isActive
+              ? "text-blue-700 font-bold underline" // Active styles
+              : "text-gray-900 hover:text-primary"
+          }>Doubt Solver</NavLink></li>
         )}
         <li><NavLink to='/help' className={({ isActive }) =>
           isActive
