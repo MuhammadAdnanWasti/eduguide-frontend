@@ -1,6 +1,6 @@
 import React from 'react'
 import { NavLink, Outlet } from 'react-router'
-import { Brain, User, BookOpen, Layout, FileText, Settings, Home, CheckCircle, Clock, Megaphone, Trophy } from 'lucide-react'
+import { Brain, User, BookOpen, Layout, FileText, Settings, Home, CheckCircle, Clock, Megaphone, Trophy, Camera } from 'lucide-react'
 import useRole from '../hooks/useRole'
 
 
@@ -218,6 +218,19 @@ console.log(role)
                                     >
                                         <Trophy className="w-5 h-5" />
                                         <span>Practice Exam Results</span>
+                                    </NavLink>
+                                </li>
+                                <li>
+                                    <NavLink 
+                                        to='/dashboard/previous-doubts' 
+                                        className={({ isActive }) => 
+                                            `flex items-center gap-3 rounded-lg transition-all ${
+                                                isActive ? 'bg-[#CADCFC] text-[#00246B]' : 'hover:bg-[#CADCFC]/10'
+                                            }`
+                                        }
+                                    >
+                                        <Camera className="w-5 h-5" />
+                                        <span>Previous Doubts</span>
                                     </NavLink>
                                 </li>
                                 <li>
