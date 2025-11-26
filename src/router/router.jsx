@@ -33,6 +33,7 @@ import CareerAdvice from "../pages/CareerAdvice";
 import PracticeExam from "../pages/PracticeExam";
 import PracticeExamResults from "../Dashboard/PracticeExamResults";
 import DoubtSolver from "../pages/DoubtSolver";
+import PreviousDoubts from "../Dashboard/PreviousDoubts";
 
 export let router = createBrowserRouter([
   {
@@ -135,6 +136,10 @@ Component: Register
       {
         path: 'practice-exam-results',
         Component: PracticeExamResults
+      },
+      {
+        path: 'previous-doubts',
+        Component: PreviousDoubts
       },
       {
         path: 'progress',
