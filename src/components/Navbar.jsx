@@ -58,6 +58,18 @@ const {user,signOutUser}=use(AuthContext)
             ? "text-blue-700 font-bold underline" // Active styles
             : "text-gray-900 hover:text-primary"
         }>Courses</NavLink></li>
+        <li><NavLink to='/career-advice' className={({ isActive }) =>
+          isActive
+            ? "text-blue-700 font-bold underline" // Active styles
+            : "text-gray-900 hover:text-primary"
+        }>Career Advice</NavLink></li>
+        {role === 'student' && (
+          <li><NavLink to='/practice-exam' className={({ isActive }) =>
+            isActive
+              ? "text-blue-700 font-bold underline" // Active styles
+              : "text-gray-900 hover:text-primary"
+          }>Practice Exam</NavLink></li>
+        )}
         <li><NavLink to='/blogs' className={({ isActive }) =>
           isActive
             ? "text-blue-700 font-bold underline" // Active styles
@@ -114,6 +126,18 @@ const {user,signOutUser}=use(AuthContext)
             ? "text-blue-700 font-bold underline" // Active styles
             : "text-gray-900 hover:text-primary"
         }>Courses</NavLink></li>
+        <li><NavLink to='/career-advice' className={({ isActive }) =>
+          isActive
+            ? "text-blue-700 font-bold underline" // Active styles
+            : "text-gray-900 hover:text-primary"
+        }>Career Advice</NavLink></li>
+        {role === 'student' && (
+          <li><NavLink to='/practice-exam' className={({ isActive }) =>
+            isActive
+              ? "text-blue-700 font-bold underline" // Active styles
+              : "text-gray-900 hover:text-primary"
+          }>Practice Exam</NavLink></li>
+        )}
         <li><NavLink to='/help' className={({ isActive }) =>
           isActive
             ? "text-blue-700 font-bold underline" // Active styles

@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react'
-import { Plus, BookOpen, Edit2, Trash2 } from 'lucide-react'
+import { Plus, BookOpen, Edit2, Trash2, Star } from 'lucide-react'
 import toast from 'react-hot-toast'
 
 const ManageCourses = () => {
@@ -15,7 +15,8 @@ const ManageCourses = () => {
     duration: '',
     instructor: '',
     level: '',
-    objectives: ''
+    objectives: '',
+    featured: false
   })
 
   useEffect(() => {
@@ -45,6 +46,7 @@ const ManageCourses = () => {
     const courseData = {
       ...formData,
       objectives: formData.objectives.split('\n').filter(obj => obj.trim()),
+      featured: formData.featured || false,
       createdAt: editMode ? currentCourse.createdAt : new Date().toISOString(),
       updatedAt: new Date().toISOString()
     }
@@ -83,7 +85,8 @@ const ManageCourses = () => {
       duration: course.duration || '',
       instructor: course.instructor || '',
       level: course.level || '',
-      objectives: (course.objectives || []).join('\n')
+      objectives: (course.objectives || []).join('\n'),
+      featured: course.featured || false
     })
     setEditMode(true)
     setShowModal(true)
@@ -106,6 +109,26 @@ const ManageCourses = () => {
     } catch (error) {
       console.error('Error deleting course:', error)
       toast.error('Error deleting course')
+    }
+  }
+
+  const toggleFeatured = async (id, featured) => {
+    try {
+      const response = await fetch(`http://localhost:3000/courses/${id}`, {
+        method: 'PATCH',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ featured })
+      })
+
+      if (response.ok) {
+        setCourses(courses.map(c => c._id === id ? { ...c, featured } : c))
+        toast.success(featured ? 'Course featured!' : 'Course unfeatured!')
+      } else {
+        toast.error('Failed to update course')
+      }
+    } catch (error) {
+      console.error('Error updating course:', error)
+      toast.error('Error updating course')
     }
   }
 
@@ -161,7 +184,12 @@ const ManageCourses = () => {
                     className="w-48 h-32 object-cover rounded-lg"
                   />
                   <div className="flex-1">
-                    <h2 className="card-title text-2xl text-[#00246B] mb-2">{course.title}</h2>
+                    <h2 className="card-title text-2xl text-[#00246B] mb-2">
+                      {course.title}
+                      {course.featured && (
+                        <Star className="w-5 h-5 text-yellow-500 fill-yellow-500 inline ml-2" />
+                      )}
+                    </h2>
                     <div className="badge bg-[#CADCFC] text-[#00246B] border-none mb-2">
                       {course.category || 'General'}
                     </div>
@@ -173,6 +201,13 @@ const ManageCourses = () => {
                     </div>
                   </div>
                   <div className="flex flex-col gap-2">
+                    <button
+                      onClick={() => toggleFeatured(course._id, !course.featured)}
+                      className={`btn btn-sm ${course.featured ? 'bg-yellow-500 hover:bg-yellow-600' : 'bg-blue-500 hover:bg-blue-600' } text-white`}
+                    >
+                      <Star className={`w-4 h-4 ${course.featured ? 'fill-white' : ''}`} />
+                      {course.featured ? 'Featured' : 'Feature'}
+                    </button>
                     <button
                       onClick={() => handleEdit(course)}
                       className="btn btn-sm bg-[#00246B] text-white"

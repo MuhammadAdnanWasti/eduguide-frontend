@@ -1,6 +1,6 @@
 import React from 'react'
 import { NavLink, Outlet } from 'react-router'
-import { Brain, User, Users, GraduationCap, Home, Settings, BookOpen, UserCheck } from 'lucide-react'
+import { Brain, User, Users, GraduationCap, Home, Settings, BookOpen, UserCheck, Megaphone } from 'lucide-react'
 
 const AdminLayout = () => {
     return (
@@ -169,6 +169,20 @@ const AdminLayout = () => {
                         </li>
 
                         <div className="divider my-2 opacity-20"></div>
+
+                        <li>
+                            <NavLink 
+                                to='/admin/announcements' 
+                                className={({ isActive }) => 
+                                    `flex items-center gap-3 rounded-lg transition-all ${
+                                        isActive ? 'bg-[#CADCFC] text-[#00246B]' : 'hover:bg-[#CADCFC]/10'
+                                    }`
+                                }
+                            >
+                                <Megaphone className="w-5 h-5" />
+                                <span>Announcements</span>
+                            </NavLink>
+                        </li>
 
                         <li>
                             <NavLink 

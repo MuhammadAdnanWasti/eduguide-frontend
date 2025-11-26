@@ -1,6 +1,6 @@
 import React from 'react'
 import { NavLink, Outlet } from 'react-router'
-import { Brain, User, BookOpen, Layout, FileText, Settings, Home, CheckCircle, Clock } from 'lucide-react'
+import { Brain, User, BookOpen, Layout, FileText, Settings, Home, CheckCircle, Clock, Megaphone, Trophy } from 'lucide-react'
 import useRole from '../hooks/useRole'
 
 
@@ -122,6 +122,19 @@ console.log(role)
                                 </li>
                         <li>
                             <NavLink 
+                                to='/dashboard/announcements' 
+                                className={({ isActive }) => 
+                                    `flex items-center gap-3 rounded-lg transition-all ${
+                                        isActive ? 'bg-[#CADCFC] text-[#00246B]' : 'hover:bg-[#CADCFC]/10'
+                                    }`
+                                }
+                            >
+                                <Megaphone className="w-5 h-5" />
+                                <span>Announcements</span>
+                            </NavLink>
+                        </li>
+                        <li>
+                            <NavLink 
                                 to='/dashboard/overview' 
                                 className={({ isActive }) => 
                                     `flex items-center gap-3 rounded-lg transition-all ${
@@ -192,6 +205,19 @@ console.log(role)
                                     >
                                         <FileText className="w-5 h-5" />
                                         <span>Results</span>
+                                    </NavLink>
+                                </li>
+                                <li>
+                                    <NavLink 
+                                        to='/dashboard/practice-exam-results' 
+                                        className={({ isActive }) => 
+                                            `flex items-center gap-3 rounded-lg transition-all ${
+                                                isActive ? 'bg-[#CADCFC] text-[#00246B]' : 'hover:bg-[#CADCFC]/10'
+                                            }`
+                                        }
+                                    >
+                                        <Trophy className="w-5 h-5" />
+                                        <span>Practice Exam Results</span>
                                     </NavLink>
                                 </li>
                                 <li>

@@ -1,5 +1,9 @@
-import { useState, useEffect } from 'react';
-import { BookOpen, Brain, TrendingUp, Users, Sparkles, ArrowRight, Menu, X, Check } from 'lucide-react';
+import { useState, useEffect, use } from 'react';
+import { BookOpen, Brain, TrendingUp, Users, Sparkles, ArrowRight, Menu, X, Check, Star, Megaphone, FileText, Edit2 } from 'lucide-react';
+import { Link } from 'react-router';
+import { AuthContext } from '../context/AuthContext';
+import useRole from '../hooks/useRole';
+import toast from 'react-hot-toast';
 
 // Navbar Component
 
@@ -187,93 +191,116 @@ const HowItWorks = () => {
   );
 };
 
-// Pricing Component
-const Pricing = () => {
-  const plans = [
-    {
-      name: 'Free',
-      price: '$0',
-      period: 'forever',
-      features: ['Access to basic courses', 'AI Tutor (limited)', '5 quizzes per month', 'Community support'],
-      highlighted: false
-    },
-    {
-      name: 'Student',
-      price: '$19',
-      period: 'per month',
-      features: ['All free features', 'Unlimited AI Tutor', 'Unlimited quizzes', 'Personalized learning path', 'Progress analytics', 'Priority support'],
-      highlighted: true
-    },
-    {
-      name: 'Professional',
-      price: '$49',
-      period: 'per month',
-      features: ['All student features', '1-on-1 expert sessions', 'Certification programs', 'Advanced analytics', 'Career guidance', 'Premium resources'],
-      highlighted: false
+
+ 
+
+
+// Featured Courses Component
+const FeaturedCourses = () => {
+  const [featuredCourses, setFeaturedCourses] = useState([])
+  const [loading, setLoading] = useState(true)
+
+  useEffect(() => {
+    fetchFeaturedCourses()
+  }, [])
+
+  const fetchFeaturedCourses = async () => {
+    try {
+      const response = await fetch('http://localhost:3000/courses/featured')
+      if (response.ok) {
+        const data = await response.json()
+        setFeaturedCourses(data)
+      }
+    } catch (error) {
+      console.error('Error fetching featured courses:', error)
+    } finally {
+      setLoading(false)
     }
-  ];
+  }
+
+  if (loading) {
+    return (
+      <div className="py-20 bg-gray-50">
+        <div className="max-w-7xl mx-auto px-4">
+          <div className="flex justify-center">
+            <span className="loading loading-spinner loading-lg"></span>
+          </div>
+        </div>
+      </div>
+    )
+  }
+
+  if (featuredCourses.length === 0) return null
 
   return (
-    <div id="pricing" className="py-20 bg-white">
+    <div className="py-20 bg-gray-50">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="text-center mb-16">
-          <h2 className="text-4xl md:text-5xl font-bold mb-4" style={{color: '#00246B'}}>
-            Choose Your Plan
-          </h2>
-          <p className="text-xl text-gray-600">Start free, upgrade when you need more</p>
+        <div className="text-center mb-12">
+          <div className="inline-flex items-center space-x-2 bg-white px-4 py-2 rounded-full shadow-md mb-4">
+            <Star className="w-5 h-5 text-yellow-500 fill-yellow-500" />
+            <span className="text-sm font-semibold" style={{color: '#00246B'}}>Featured Courses</span>
+          </div>
+          <h2 className="text-4xl md:text-5xl font-bold" style={{color: '#00246B'}}>Start Learning Today</h2>
+          <p className="text-xl text-gray-600 mt-4">Handpicked courses to accelerate your learning journey</p>
         </div>
 
-        <div className="grid md:grid-cols-3 gap-8">
-          {plans.map((plan, index) => (
-            <div
-              key={index}
-              className={`rounded-2xl p-8 transition-all transform hover:scale-105 ${
-                plan.highlighted 
-                  ? 'shadow-2xl border-4 relative' 
-                  : 'shadow-lg border-2'
-              }`}
-              style={{borderColor: plan.highlighted ? '#00246B' : '#CADCFC'}}
-            >
-              {plan.highlighted && (
-                <div className="absolute -top-4 left-1/2 transform -translate-x-1/2 px-4 py-1 rounded-full text-white text-sm font-semibold" style={{backgroundColor: '#00246B'}}>
-                  Most Popular
-                </div>
-              )}
-              
-              <div className="text-center mb-6">
-                <h3 className="text-2xl font-bold mb-2" style={{color: '#00246B'}}>{plan.name}</h3>
-                <div className="flex items-baseline justify-center">
-                  <span className="text-5xl font-bold" style={{color: '#00246B'}}>{plan.price}</span>
-                  <span className="text-gray-600 ml-2">/{plan.period}</span>
+        <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+          {featuredCourses.map((course) => (
+            <div key={course._id} className="bg-white rounded-xl shadow-lg overflow-hidden hover:shadow-xl transition-shadow duration-300">
+              <div className="relative h-48 overflow-hidden">
+                <img 
+                  src={course.image || 'https://via.placeholder.com/400x200'} 
+                  alt={course.title}
+                  className="w-full h-full object-cover hover:scale-110 transition-transform duration-300"
+                />
+                <div className="absolute top-4 right-4 bg-yellow-500 text-white px-3 py-1 rounded-full text-xs font-semibold flex items-center gap-1">
+                  <Star className="w-3 h-3 fill-white" />
+                  Featured
                 </div>
               </div>
+              
+              <div className="p-6">
+                <div className="flex items-center gap-2 mb-2">
+                  <span className="text-xs px-3 py-1 rounded-full" style={{backgroundColor: '#CADCFC', color: '#00246B'}}>
+                    {course.category}
+                  </span>
+                  <span className="text-xs text-gray-500">{course.level}</span>
+                </div>
+                
+                <h3 className="text-xl font-bold mb-2" style={{color: '#00246B'}}>{course.title}</h3>
+                <p className="text-gray-600 text-sm mb-4 line-clamp-2">{course.description}</p>
+                
+                <div className="flex items-center justify-between text-sm text-gray-500 mb-4">
+                  <span>⏱️ {course.duration}</span>
+                  <span>👨‍🏫 {course.instructor}</span>
+                </div>
 
-              <ul className="space-y-3 mb-8">
-                {plan.features.map((feature, i) => (
-                  <li key={i} className="flex items-start space-x-2">
-                    <Check className="w-5 h-5 flex-shrink-0 mt-0.5" style={{color: '#00246B'}} />
-                    <span className="text-gray-600">{feature}</span>
-                  </li>
-                ))}
-              </ul>
-
-              <button
-                className={`w-full py-3 rounded-lg font-semibold transition-all ${
-                  plan.highlighted
-                    ? 'text-white shadow-lg hover:shadow-xl'
-                    : 'border-2 hover:bg-gray-50'
-                }`}
-                style={plan.highlighted ? {backgroundColor: '#00246B'} : {borderColor: '#00246B', color: '#00246B'}}
-              >
-                Get Started
-              </button>
+                <Link 
+                  to={`/courses/${course._id}`}
+                  className="block w-full py-3 rounded-lg text-center font-semibold transition-all text-white hover:opacity-90"
+                  style={{backgroundColor: '#00246B'}}
+                >
+                  View Course
+                </Link>
+              </div>
             </div>
           ))}
         </div>
+
+        <div className="text-center mt-12">
+          <Link 
+            to="/courses"
+            className="inline-flex items-center gap-2 px-8 py-4 rounded-lg font-semibold border-2 hover:bg-gray-50 transition-all"
+            style={{borderColor: '#00246B', color: '#00246B'}}
+          >
+            View All Courses
+            <ArrowRight className="w-5 h-5" />
+          </Link>
+        </div>
       </div>
     </div>
-  );
-};
+  )
+}
 
 // CTA Component
 const CTA = () => {
@@ -299,11 +326,396 @@ const CTA = () => {
   );
 };
 
-// Footer Component
+// Student Home Component
+const StudentHome = () => {
+  const { user } = use(AuthContext)
+  const [enrollments, setEnrollments] = useState([])
+  const [latestAnnouncement, setLatestAnnouncement] = useState(null)
+  const [loading, setLoading] = useState(true)
 
+  useEffect(() => {
+    if (user) {
+      fetchEnrollments()
+      fetchLatestAnnouncement()
+    }
+  }, [user])
+
+  const fetchEnrollments = async () => {
+    try {
+      const response = await fetch(`http://localhost:3000/enrollments/student/${user.uid}`)
+      if (response.ok) {
+        const data = await response.json()
+        const approved = data.filter(e => e.status === 'approved')
+        
+        // Fetch course details for each enrollment
+        const enrollmentsWithCourses = await Promise.all(
+          approved.map(async (enrollment) => {
+            try {
+              const courseRes = await fetch(`http://localhost:3000/courses/${enrollment.courseId}`)
+              if (courseRes.ok) {
+                const course = await courseRes.json()
+                return { ...enrollment, course }
+              }
+            } catch (error) {
+              console.error('Error fetching course:', error)
+            }
+            return enrollment
+          })
+        )
+        
+        setEnrollments(enrollmentsWithCourses)
+      }
+    } catch (error) {
+      console.error('Error fetching enrollments:', error)
+    } finally {
+      setLoading(false)
+    }
+  }
+
+  const fetchLatestAnnouncement = async () => {
+    try {
+      const response = await fetch('http://localhost:3000/announcements')
+      if (response.ok) {
+        const data = await response.json()
+        if (data.length > 0) {
+          setLatestAnnouncement(data[0])
+        }
+      }
+    } catch (error) {
+      console.error('Error fetching announcement:', error)
+    }
+  }
+
+  return (
+    <div className="min-h-screen bg-gray-50">
+      {/* Latest Announcement Marquee */}
+      {latestAnnouncement && (
+        <div className="bg-[#00246B] text-white py-3 overflow-hidden">
+          <div className="flex items-center gap-3">
+            <Megaphone className="w-5 h-5 ml-4 shrink-0" />
+            <div className="marquee">
+              <span className="font-semibold mr-4">{latestAnnouncement.title}:</span>
+              <span>{latestAnnouncement.content}</span>
+            </div>
+          </div>
+        </div>
+      )}
+
+      <div className="max-w-7xl mx-auto px-4 py-8">
+        <div className="mb-8">
+          <h1 className="text-4xl font-bold text-[#00246B] mb-2">Welcome back, {user?.name || 'Student'}!</h1>
+          <p className="text-gray-600">Continue your learning journey</p>
+        </div>
+
+        {loading ? (
+          <div className="flex justify-center py-20">
+            <span className="loading loading-spinner loading-lg"></span>
+          </div>
+        ) : enrollments.length === 0 ? (
+          <div className="card bg-white shadow-lg">
+            <div className="card-body items-center text-center py-16">
+              <BookOpen className="w-16 h-16 text-gray-300 mb-4" />
+              <h3 className="text-2xl font-semibold text-gray-600 mb-2">No Enrolled Courses</h3>
+              <p className="text-gray-500 mb-6">Start learning by enrolling in courses</p>
+              <Link to="/courses" className="btn bg-[#00246B] text-white">
+                Browse Courses
+              </Link>
+            </div>
+          </div>
+        ) : (
+          <div>
+            <h2 className="text-2xl font-bold text-[#00246B] mb-4">My Enrolled Courses</h2>
+            <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+              {enrollments.map((enrollment) => (
+                <div key={enrollment._id} className="card bg-white shadow-lg hover:shadow-xl transition-shadow overflow-hidden">
+                  {enrollment.course?.image && (
+                    <figure className="h-48">
+                      <img 
+                        src={enrollment.course.image} 
+                        alt={enrollment.courseTitle}
+                        className="w-full h-full object-cover"
+                      />
+                    </figure>
+                  )}
+                  <div className="card-body">
+                    <h3 className="card-title text-[#00246B]">{enrollment.courseTitle}</h3>
+                    {enrollment.course && (
+                      <div className="flex gap-2 mb-2">
+                        <span className="badge bg-[#CADCFC] text-[#00246B]">{enrollment.course.category}</span>
+                        <span className="badge badge-outline">{enrollment.course.level}</span>
+                      </div>
+                    )}
+                    <p className="text-gray-600 text-sm mb-4">Enrolled on: {new Date(enrollment.enrolledAt).toLocaleDateString()}</p>
+                    <Link 
+                      to={`/courses/${enrollment.courseId}`}
+                      className="btn btn-sm bg-[#00246B] text-white"
+                    >
+                      Continue Learning
+                    </Link>
+                  </div>
+                </div>
+              ))}
+            </div>
+          </div>
+        )}
+      </div>
+
+      <style>{`
+        @keyframes marquee {
+          0% { transform: translateX(100%); }
+          100% { transform: translateX(-100%); }
+        }
+        .marquee {
+          display: inline-block;
+          animation: marquee 20s linear infinite;
+          white-space: nowrap;
+        }
+      `}</style>
+    </div>
+  )
+}
+
+// Teacher Home Component
+const TeacherHome = () => {
+  const [submissions, setSubmissions] = useState([])
+  const [latestAnnouncement, setLatestAnnouncement] = useState(null)
+  const [loading, setLoading] = useState(true)
+
+  useEffect(() => {
+    fetchSubmissions()
+    fetchLatestAnnouncement()
+  }, [])
+
+  const fetchSubmissions = async () => {
+    try {
+      const response = await fetch('http://localhost:3000/submissions')
+      if (response.ok) {
+        const data = await response.json()
+        setSubmissions(data)
+      }
+    } catch (error) {
+      console.error('Error fetching submissions:', error)
+    } finally {
+      setLoading(false)
+    }
+  }
+
+  const fetchLatestAnnouncement = async () => {
+    try {
+      const response = await fetch('http://localhost:3000/announcements')
+      if (response.ok) {
+        const data = await response.json()
+        if (data.length > 0) {
+          setLatestAnnouncement(data[0])
+        }
+      }
+    } catch (error) {
+      console.error('Error fetching announcement:', error)
+    }
+  }
+
+  const handleGrade = async (submissionId, marks, feedback) => {
+    try {
+      const response = await fetch(`http://localhost:3000/submissions/${submissionId}`, {
+        method: 'PATCH',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ marks, feedback, status: 'graded' })
+      })
+
+      if (response.ok) {
+        toast.success('Assignment graded successfully!')
+        fetchSubmissions()
+      } else {
+        toast.error('Failed to grade assignment')
+      }
+    } catch (error) {
+      console.error('Error grading assignment:', error)
+      toast.error('Error grading assignment')
+    }
+  }
+
+  const GradeModal = ({ submission, onClose }) => {
+    const [marks, setMarks] = useState('')
+    const [feedback, setFeedback] = useState('')
+
+    const handleSubmit = (e) => {
+      e.preventDefault()
+      handleGrade(submission._id, parseInt(marks), feedback)
+      onClose()
+    }
+
+    return (
+      <div className="modal modal-open">
+        <div className="modal-box">
+          <h3 className="font-bold text-xl text-[#00246B] mb-4">Grade Assignment</h3>
+          <p className="mb-2"><strong>Student:</strong> {submission.studentName}</p>
+          <p className="mb-2"><strong>Assignment:</strong> {submission.assignmentTitle}</p>
+          <p className="mb-4"><strong>Submitted:</strong> {new Date(submission.submittedAt).toLocaleDateString()}</p>
+          
+          <form onSubmit={handleSubmit}>
+            <div className="form-control mb-4">
+              <label className="label">
+                <span className="label-text font-semibold">Marks</span>
+              </label>
+              <input
+                type="number"
+                value={marks}
+                onChange={(e) => setMarks(e.target.value)}
+                className="input input-bordered"
+                required
+                min="0"
+                max="100"
+              />
+            </div>
+
+            <div className="form-control mb-4">
+              <label className="label">
+                <span className="label-text font-semibold">Feedback</span>
+              </label>
+              <textarea
+                value={feedback}
+                onChange={(e) => setFeedback(e.target.value)}
+                className="textarea textarea-bordered h-24"
+                required
+              />
+            </div>
+
+            <div className="modal-action">
+              <button type="button" onClick={onClose} className="btn">Cancel</button>
+              <button type="submit" className="btn bg-[#00246B] text-white">Submit Grade</button>
+            </div>
+          </form>
+        </div>
+      </div>
+    )
+  }
+
+  const [selectedSubmission, setSelectedSubmission] = useState(null)
+
+  return (
+    <div className="min-h-screen bg-gray-50">
+      {/* Latest Announcement Marquee */}
+      {latestAnnouncement && (
+        <div className="bg-[#00246B] text-white py-3 overflow-hidden">
+          <div className="flex items-center gap-3">
+            <Megaphone className="w-5 h-5 ml-4 shrink-0" />
+            <div className="marquee">
+              <span className="font-semibold mr-4">{latestAnnouncement.title}:</span>
+              <span>{latestAnnouncement.content}</span>
+            </div>
+          </div>
+        </div>
+      )}
+
+      <div className="max-w-7xl mx-auto px-4 py-8">
+        <div className="mb-8">
+          <h1 className="text-4xl font-bold text-[#00246B] mb-2">Teacher Dashboard</h1>
+          <p className="text-gray-600">Manage and grade student assignments</p>
+        </div>
+
+        {loading ? (
+          <div className="flex justify-center py-20">
+            <span className="loading loading-spinner loading-lg"></span>
+          </div>
+        ) : submissions.length === 0 ? (
+          <div className="card bg-white shadow-lg">
+            <div className="card-body items-center text-center py-16">
+              <FileText className="w-16 h-16 text-gray-300 mb-4" />
+              <h3 className="text-2xl font-semibold text-gray-600">No Submissions Yet</h3>
+              <p className="text-gray-500">Student submissions will appear here</p>
+            </div>
+          </div>
+        ) : (
+          <div>
+            <h2 className="text-2xl font-bold text-[#00246B] mb-4">All Submissions</h2>
+            <div className="grid gap-4">
+              {submissions.map((submission) => (
+                <div key={submission._id} className="card bg-white shadow-lg border-l-4 border-[#00246B]">
+                  <div className="card-body">
+                    <div className="flex justify-between items-start">
+                      <div className="flex-1">
+                        <h3 className="text-xl font-bold text-[#00246B] mb-2">{submission.assignmentTitle}</h3>
+                        <p className="text-gray-600 mb-2"><strong>Student:</strong> {submission.studentName}</p>
+                        <p className="text-gray-600 mb-2"><strong>Email:</strong> {submission.studentEmail}</p>
+                        <p className="text-gray-600 mb-2"><strong>Answer:</strong> {submission.answer}</p>
+                        <p className="text-sm text-gray-500">
+                          Submitted: {new Date(submission.submittedAt).toLocaleDateString()}
+                        </p>
+                        {submission.status === 'graded' && (
+                          <div className="mt-3 p-3 bg-green-50 rounded-lg">
+                            <p className="text-green-700"><strong>Marks:</strong> {submission.marks}/100</p>
+                            <p className="text-green-700"><strong>Feedback:</strong> {submission.feedback}</p>
+                          </div>
+                        )}
+                      </div>
+                      <div>
+                        {submission.status === 'pending' ? (
+                          <button
+                            onClick={() => setSelectedSubmission(submission)}
+                            className="btn btn-sm bg-[#00246B] text-white"
+                          >
+                            <Edit2 className="w-4 h-4" />
+                            Grade
+                          </button>
+                        ) : (
+                          <span className="badge badge-success">Graded</span>
+                        )}
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              ))}
+            </div>
+          </div>
+        )}
+      </div>
+
+      {selectedSubmission && (
+        <GradeModal 
+          submission={selectedSubmission} 
+          onClose={() => setSelectedSubmission(null)} 
+        />
+      )}
+
+      <style>{`
+        @keyframes marquee {
+          0% { transform: translateX(100%); }
+          100% { transform: translateX(-100%); }
+        }
+        .marquee {
+          display: inline-block;
+          animation: marquee 20s linear infinite;
+          white-space: nowrap;
+        }
+      `}</style>
+    </div>
+  )
+}
 
 // Main App Component
 export default function App() {
+  const { user } = use(AuthContext)
+  const { role, loading } = useRole()
+
+  if (loading) {
+    return (
+      <div className="flex items-center justify-center min-h-screen">
+        <span className="loading loading-spinner loading-lg"></span>
+      </div>
+    )
+  }
+
+  // Show student home for students
+  if (user && role === 'student') {
+    return <StudentHome />
+  }
+
+  // Show teacher home for teachers
+  if (user && role === 'teacher') {
+    return <TeacherHome />
+  }
+
+  // Default home page for non-authenticated users and admins
   return (
     <div className="min-h-screen">
       <style>{`
@@ -337,8 +749,9 @@ export default function App() {
       
       <Hero />
       <Features />
+      <FeaturedCourses />
       <HowItWorks />
-      <Pricing />
+      
       <CTA />
      
     </div>

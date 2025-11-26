@@ -10,6 +10,7 @@ import Blogs from "../pages/Blogs";
 import BlogDetails from "../pages/BlogDetails";
 import MyProfile from "../Dashboard/MyProfile";
 import PrivateRoute from "./PrivateRoute";
+import StudentRoute from "./StudentRoute";
 import DashboardLayout from "../layout/DashboardLayout";
 import Assignments from "../Dashboard/Assignments";
 import HelpSupport from "../pages/HelpSupport";
@@ -26,6 +27,11 @@ import ManageCourses from "../Admin/ManageCourses";
 import ManageEnrollments from "../Admin/ManageEnrollments";
 import ApprovedCourses from "../Dashboard/ApprovedCourses";
 import PendingCourses from "../Dashboard/PendingCourses";
+import AdminAnnouncements from "../Admin/Announcements";
+import DashboardAnnouncements from "../Dashboard/Announcements";
+import CareerAdvice from "../pages/CareerAdvice";
+import PracticeExam from "../pages/PracticeExam";
+import PracticeExamResults from "../Dashboard/PracticeExamResults";
 
 export let router = createBrowserRouter([
   {
@@ -55,6 +61,14 @@ export let router = createBrowserRouter([
         {
           path: 'courses/:id',
           element: <PrivateRoute><CourseDetails /></PrivateRoute>
+        },
+        {
+          path: 'career-advice',
+          element: <PrivateRoute><CareerAdvice /></PrivateRoute>
+        },
+        {
+          path: 'practice-exam',
+          element: <StudentRoute><PracticeExam /></StudentRoute>
         }
     ]
   }, {
@@ -89,6 +103,10 @@ Component: Register
         Component: Assignments
       },
       {
+        path: 'announcements',
+        Component: DashboardAnnouncements
+      },
+      {
         path: 'settings',
         Component: () => <div>Settings Page</div>
       },
@@ -108,6 +126,10 @@ Component: Register
       {
         path: 'pending-courses',
         Component: PendingCourses
+      },
+      {
+        path: 'practice-exam-results',
+        Component: PracticeExamResults
       },
       {
         path: 'progress',
@@ -155,6 +177,10 @@ Component: Register
       {
         path: 'manage-enrollments',
         Component: ManageEnrollments
+      },
+      {
+        path: 'announcements',
+        Component: AdminAnnouncements
       },
       {
         path: 'settings',
