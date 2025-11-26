@@ -32,6 +32,7 @@ import DashboardAnnouncements from "../Dashboard/Announcements";
 import CareerAdvice from "../pages/CareerAdvice";
 import PracticeExam from "../pages/PracticeExam";
 import PracticeExamResults from "../Dashboard/PracticeExamResults";
+import DoubtSolver from "../pages/DoubtSolver";
 
 export let router = createBrowserRouter([
   {
@@ -69,6 +70,10 @@ export let router = createBrowserRouter([
         {
           path: 'practice-exam',
           element: <StudentRoute><PracticeExam /></StudentRoute>
+        },
+        {
+          path: 'doubt-solver',
+          element: <StudentRoute><DoubtSolver /></StudentRoute>
         }
     ]
   }, {
