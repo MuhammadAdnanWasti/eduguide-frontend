@@ -40,32 +40,7 @@ const HelpSupport = () => {
     }
   ]
 
-  const quickLinks = [
-    {
-      icon: <Book className="w-8 h-8" />,
-      title: 'Documentation',
-      description: 'Detailed guides and tutorials',
-      link: '#'
-    },
-    {
-      icon: <Video className="w-8 h-8" />,
-      title: 'Video Tutorials',
-      description: 'Watch step-by-step guides',
-      link: '#'
-    },
-    {
-      icon: <MessageCircle className="w-8 h-8" />,
-      title: 'Community Forum',
-      description: 'Connect with other learners',
-      link: '#'
-    },
-    {
-      icon: <HelpCircle className="w-8 h-8" />,
-      title: 'Report an Issue',
-      description: 'Let us know about problems',
-      link: '#'
-    }
-  ]
+
 
   const contactMethods = [
     {
@@ -148,40 +123,13 @@ const HelpSupport = () => {
             </p>
 
             {/* Search Bar */}
-            <div className="max-w-2xl mx-auto">
-              <div className="relative">
-                <Search className="absolute left-4 top-1/2 transform -translate-y-1/2 text-gray-400 w-6 h-6" />
-                <input
-                  type="text"
-                  placeholder="Search for help..."
-                  value={searchQuery}
-                  onChange={(e) => setSearchQuery(e.target.value)}
-                  className="w-full pl-14 pr-4 py-4 rounded-xl text-lg border-2 border-white/20 bg-white/95 backdrop-blur focus:outline-none focus:ring-2 focus:ring-white"
-                />
-              </div>
-            </div>
+            
           </div>
         </div>
       </div>
 
       {/* Quick Links */}
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 -mt-10 relative z-20">
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
-          {quickLinks.map((link, index) => (
-            <a
-              key={index}
-              href={link.link}
-              className="bg-white rounded-xl p-6 shadow-lg hover:shadow-xl transition-all transform hover:-translate-y-1 border-2 border-[#CADCFC]"
-            >
-              <div className="w-16 h-16 rounded-lg flex items-center justify-center mb-4 bg-[#CADCFC]">
-                <div className="text-[#00246B]">{link.icon}</div>
-              </div>
-              <h3 className="text-xl font-bold text-[#00246B] mb-2">{link.title}</h3>
-              <p className="text-gray-600">{link.description}</p>
-            </a>
-          ))}
-        </div>
-      </div>
+    
 
       {/* Features Section */}
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
@@ -205,7 +153,7 @@ const HelpSupport = () => {
       <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
         <div className="text-center mb-12">
           <h2 className="text-4xl font-bold text-[#00246B] mb-4">
-            Frequently Asked Questions
+            Frequently Asked Questions (FAQ)
           </h2>
           <p className="text-gray-600 text-lg">
             Find quick answers to common questions

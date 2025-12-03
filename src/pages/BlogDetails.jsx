@@ -12,10 +12,10 @@ const BlogDetails = () => {
     return (
       <div className="p-10 text-center">
         <h2 className="text-2xl font-semibold text-red-500">
-          Blog not found
+          Blog is not found
         </h2>
         <Link to="/blogs" className="btn bg-amber-300 mt-4">
-          Back to Blogs
+          Back to Blogs page
         </Link>
       </div>
     );
@@ -33,7 +33,7 @@ const BlogDetails = () => {
       </h1>
       <p className="text-gray-700 leading-relaxed mb-6">{blog.content}</p>
       <Link to="/blogs" className="btn bg-[#CADCFC]">
-        ← Back to Blogs
+        ← Back to Blogs page
       </Link>
     </div>
   );
