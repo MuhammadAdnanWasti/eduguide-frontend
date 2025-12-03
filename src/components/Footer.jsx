@@ -18,31 +18,32 @@ const Footer = () => {
           </div>
           
           <div>
-            <h4 className="font-semibold text-white mb-4">Product</h4>
+            <h4 className="font-semibold text-white mb-4">Quick Links</h4>
             <ul className="space-y-2 text-sm">
-              <li><a href="#" className="hover:text-white">Features</a></li>
-              <li><a href="#" className="hover:text-white">Pricing</a></li>
-              <li><a href="#" className="hover:text-white">For Teachers</a></li>
-              <li><a href="#" className="hover:text-white">For Students</a></li>
+              <li><NavLink to="/" className="hover:text-white transition-colors">Home</NavLink></li>
+              <li><NavLink to="/courses" className="hover:text-white transition-colors">Courses</NavLink></li>
+              <li><NavLink to="/career-advice" className="hover:text-white transition-colors">Career Advice</NavLink></li>
+              <li><NavLink to="/practice-exam" className="hover:text-white transition-colors">Practice Exam</NavLink></li>
             </ul>
           </div>
           
           <div>
-            <h4 className="font-semibold text-white mb-4">Company</h4>
+            <h4 className="font-semibold text-white mb-4">Resources</h4>
             <ul className="space-y-2 text-sm">
-              <li><a href="#" className="hover:text-white">About Us</a></li>
-              <li><a href="#" className="hover:text-white">Careers</a></li>
-              <li><a href="#" className="hover:text-white">Blog</a></li>
-              <li><a href="#" className="hover:text-white">Contact</a></li>
+              <li><NavLink to="/blogs" className="hover:text-white transition-colors">Blogs</NavLink></li>
+              <li><NavLink to="/doubt-solver" className="hover:text-white transition-colors">Doubt Solver</NavLink></li>
+              <li><NavLink to="/help" className="hover:text-white transition-colors">Help & Support</NavLink></li>
+              <li><NavLink to="/dashboard" className="hover:text-white transition-colors">Dashboard</NavLink></li>
             </ul>
           </div>
           
           <div>
-            <h4 className="font-semibold text-white mb-4">Legal</h4>
+            <h4 className="font-semibold text-white mb-4">Get Started</h4>
             <ul className="space-y-2 text-sm">
-              <li><a href="#" className="hover:text-white">Privacy Policy</a></li>
-              <li><a href="#" className="hover:text-white">Terms of Service</a></li>
-              <li><a href="#" className="hover:text-white">Cookie Policy</a></li>
+              <li><NavLink to="/auth/register" className="hover:text-white transition-colors">Create Account</NavLink></li>
+              <li><NavLink to="/auth/login" className="hover:text-white transition-colors">Sign In</NavLink></li>
+              <li><NavLink to="/courses" className="hover:text-white transition-colors">Browse Courses</NavLink></li>
+          
             </ul>
           </div>
         </div>
