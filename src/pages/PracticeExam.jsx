@@ -134,7 +134,7 @@ const PracticeExam = () => {
               </div>
             </div>
             <h1 className="text-4xl font-bold text-[#00246B] mb-2">Practice Exam</h1>
-            <p className="text-gray-600 text-lg">Test your knowledge with AI-generated questions</p>
+            <p className="text-gray-600 text-lg">Put your skills to the test with AI-generated quizzes</p>
           </div>
 
           <div className="card bg-white shadow-xl">
@@ -143,7 +143,7 @@ const PracticeExam = () => {
               
               <div className="form-control mb-6">
                 <label className="label">
-                  <span className="label-text font-semibold text-[#00246B]">Choose your exam topic *</span>
+                  <span className="label-text font-semibold text-[#00246B]">Choose your topic *</span>
                 </label>
                 <select
                   value={topic}
@@ -158,7 +158,7 @@ const PracticeExam = () => {
                 </select>
               </div>
 
-              <div className="bg-blue-50 border-l-4 border-blue-500 p-4 mb-6">
+              <div className="bg-blue-50 border-l-4 border-blue-500 p-4 mb-8">
                 <p className="text-sm text-blue-800">
                   <strong>Note:</strong> This exam contains 10 multiple choice questions. 
                   You can navigate between questions and change your answers before submitting.
@@ -266,7 +266,7 @@ const PracticeExam = () => {
                   }}
                   className="btn bg-[#00246B] text-white flex-1"
                 >
-                  Take Another Exam
+                  Give Another Exam
                 </button>
               </div>
             </div>
