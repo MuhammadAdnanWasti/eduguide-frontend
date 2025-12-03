@@ -184,19 +184,7 @@ const AdminLayout = () => {
                             </NavLink>
                         </li>
 
-                        <li>
-                            <NavLink 
-                                to='/admin/settings' 
-                                className={({ isActive }) => 
-                                    `flex items-center gap-3 rounded-lg transition-all ${
-                                        isActive ? 'bg-[#CADCFC] text-[#00246B]' : 'hover:bg-[#CADCFC]/10'
-                                    }`
-                                }
-                            >
-                                <Settings className="w-5 h-5" />
-                                <span>Settings</span>
-                            </NavLink>
-                        </li>
+                        
                     </ul>
                 </aside>
             </div>

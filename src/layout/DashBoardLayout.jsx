@@ -133,19 +133,7 @@ console.log(role)
                                 <span>Announcements</span>
                             </NavLink>
                         </li>
-                        <li>
-                            <NavLink 
-                                to='/dashboard/overview' 
-                                className={({ isActive }) => 
-                                    `flex items-center gap-3 rounded-lg transition-all ${
-                                        isActive ? 'bg-[#CADCFC] text-[#00246B]' : 'hover:bg-[#CADCFC]/10'
-                                    }`
-                                }
-                            >
-                                <Layout className="w-5 h-5" />
-                                <span>Overview</span>
-                            </NavLink>
-                        </li>
+                       
 
                         <div className="divider my-2 opacity-20"></div>
 
@@ -155,19 +143,7 @@ console.log(role)
                                 <li className="menu-title">
                                     <span className="text-[#CADCFC] font-semibold">Student</span>
                                 </li>
-                                <li>
-                                    <NavLink 
-                                        to='/dashboard/my-courses' 
-                                        className={({ isActive }) => 
-                                            `flex items-center gap-3 rounded-lg transition-all ${
-                                                isActive ? 'bg-[#CADCFC] text-[#00246B]' : 'hover:bg-[#CADCFC]/10'
-                                            }`
-                                        }
-                                    >
-                                        <BookOpen className="w-5 h-5" />
-                                        <span>My Courses</span>
-                                    </NavLink>
-                                </li>
+                                
                                 <li>
                                     <NavLink 
                                         to='/dashboard/approved-courses' 
@@ -220,19 +196,7 @@ console.log(role)
                                         <span>Practice Exam Results</span>
                                     </NavLink>
                                 </li>
-                                <li>
-                                    <NavLink 
-                                        to='/dashboard/progress' 
-                                        className={({ isActive }) => 
-                                            `flex items-center gap-3 rounded-lg transition-all ${
-                                                isActive ? 'bg-[#CADCFC] text-[#00246B]' : 'hover:bg-[#CADCFC]/10'
-                                            }`
-                                        }
-                                    >
-                                        <Layout className="w-5 h-5" />
-                                        <span>Progress</span>
-                                    </NavLink>
-                                </li>
+                               
                             </>
                         )}
 
@@ -242,32 +206,8 @@ console.log(role)
                                 <li className="menu-title">
                                     <span className="text-[#CADCFC] font-semibold">Teacher</span>
                                 </li>
-                                <li>
-                                    <NavLink 
-                                        to='/dashboard/manage-courses' 
-                                        className={({ isActive }) => 
-                                            `flex items-center gap-3 rounded-lg transition-all ${
-                                                isActive ? 'bg-[#CADCFC] text-[#00246B]' : 'hover:bg-[#CADCFC]/10'
-                                            }`
-                                        }
-                                    >
-                                        <BookOpen className="w-5 h-5" />
-                                        <span>Manage Courses</span>
-                                    </NavLink>
-                                </li>
-                                <li>
-                                    <NavLink 
-                                        to='/dashboard/students' 
-                                        className={({ isActive }) => 
-                                            `flex items-center gap-3 rounded-lg transition-all ${
-                                                isActive ? 'bg-[#CADCFC] text-[#00246B]' : 'hover:bg-[#CADCFC]/10'
-                                            }`
-                                        }
-                                    >
-                                        <User className="w-5 h-5" />
-                                        <span>Students</span>
-                                    </NavLink>
-                                </li>
+                                
+                               
                                 <li>
                                     <NavLink 
                                         to='/dashboard/check-assignments' 
@@ -281,37 +221,13 @@ console.log(role)
                                         <span>Check Assignments</span>
                                     </NavLink>
                                 </li>
-                                <li>
-                                    <NavLink 
-                                        to='/dashboard/analytics' 
-                                        className={({ isActive }) => 
-                                            `flex items-center gap-3 rounded-lg transition-all ${
-                                                isActive ? 'bg-[#CADCFC] text-[#00246B]' : 'hover:bg-[#CADCFC]/10'
-                                            }`
-                                        }
-                                    >
-                                        <Layout className="w-5 h-5" />
-                                        <span>Analytics</span>
-                                    </NavLink>
-                                </li>
+                                
                             </>
                         )}
 
                         <div className="divider my-2 opacity-20"></div>
 
-                        <li>
-                            <NavLink 
-                                to='/dashboard/settings' 
-                                className={({ isActive }) => 
-                                    `flex items-center gap-3 rounded-lg transition-all ${
-                                        isActive ? 'bg-[#CADCFC] text-[#00246B]' : 'hover:bg-[#CADCFC]/10'
-                                    }`
-                                }
-                            >
-                                <Settings className="w-5 h-5" />
-                                <span>Settings</span>
-                            </NavLink>
-                        </li>
+                        
                     </ul>
                 </aside>
             </div>

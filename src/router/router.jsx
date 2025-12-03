@@ -94,10 +94,7 @@ Component: Register
         index: true,
         Component: MyProfile
       },
-      {
-        path: 'overview',
-        Component: () => <div>Overview Page</div>
-      },
+     
        {
         path: 'assignments',
         Component: Assignments
@@ -106,15 +103,9 @@ Component: Register
         path: 'announcements',
         Component: DashboardAnnouncements
       },
-      {
-        path: 'settings',
-        Component: () => <div>Settings Page</div>
-      },
+      
       // Student routes
-      {
-        path: 'my-courses',
-        Component: () => <div>My Courses</div>
-      },
+     
       {
         path: 'results',
         Component: Results
@@ -131,27 +122,14 @@ Component: Register
         path: 'practice-exam-results',
         Component: PracticeExamResults
       },
-      {
-        path: 'progress',
-        Component: () => <div>Progress</div>
-      },
+     
       // Teacher routes
-      {
-        path: 'manage-courses',
-        Component: () => <div>Manage Courses</div>
-      },
-      {
-        path: 'students',
-        Component: () => <div>Students</div>
-      },
+     
       {
         path: 'check-assignments',
         Component: CheckAssignment
       },
-      {
-        path: 'analytics',
-        Component: () => <div>Analytics</div>
-      }
+      
     ]
   },
   {
@@ -182,10 +160,7 @@ Component: Register
         path: 'announcements',
         Component: AdminAnnouncements
       },
-      {
-        path: 'settings',
-        Component: () => <div>Admin Settings</div>
-      }
+      
     ]
   }
 ]);
